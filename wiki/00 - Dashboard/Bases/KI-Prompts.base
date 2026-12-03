@@ -1,0 +1,13 @@
+filters:
+  and:
+    - 'typ == "ki-prompt"'
+views:
+  - type: table
+    name: Prompts
+    order:
+      - file.name
+      - zweck
+      - status
+    sort:
+      - property: file.name
+        direction: ASC

@@ -1,0 +1,19 @@
+filters:
+  and:
+    - 'typ == "aufgabe"'
+    - 'status != "erledigt"'
+views:
+  - type: table
+    name: Offen
+    groupBy:
+      property: prio
+      direction: ASC
+    order:
+      - file.name
+      - aufgabe
+      - prio
+      - projekt
+      - status
+    sort:
+      - property: file.name
+        direction: ASC

@@ -1,0 +1,13 @@
+filters:
+  and:
+    - 'typ == "prozess"'
+views:
+  - type: table
+    name: Prozesse
+    order:
+      - file.name
+      - bereich
+      - status
+    sort:
+      - property: file.name
+        direction: ASC

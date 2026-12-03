@@ -1,0 +1,142 @@
+filters:
+  and:
+    - 'ds == "ligasano"'
+properties:
+  file.name:
+    displayName: Name
+  note.typ:
+    displayName: Typ
+  note.gruppe:
+    displayName: Gruppe
+  note.wert:
+    displayName: Wert
+  note.css:
+    displayName: CSS-Variable
+  note.verwendung:
+    displayName: Verwendung
+  note.verweist_auf:
+    displayName: Verweist auf
+  note.kontrast_weiss:
+    displayName: Kontrast zu Weiß
+  note.klassen:
+    displayName: Klassen
+  note.quelle:
+    displayName: Quelle
+  note.theme:
+    displayName: Theme
+  note.prioritaet:
+    displayName: Priorität
+  note.status:
+    displayName: Status
+views:
+  - type: cards
+    name: "Farben"
+    filters:
+      and:
+        - 'typ == "farbe"'
+    order:
+      - file.name
+      - wert
+    image: note.farbe
+    imageAspectRatio: 0.5
+    cardSize: 160
+    groupBy:
+      property: note.gruppe
+      direction: ASC
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: cards
+    name: "Farbrollen"
+    filters:
+      and:
+        - 'typ == "rolle"'
+    order:
+      - file.name
+      - wert
+      - verwendung
+    image: note.farbe
+    imageAspectRatio: 0.5
+    cardSize: 160
+    groupBy:
+      property: note.gruppe
+      direction: ASC
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: "Komponenten"
+    filters:
+      and:
+        - 'typ == "komponente"'
+    order:
+      - file.name
+      - theme
+      - klassen
+      - quelle
+    groupBy:
+      property: note.gruppe
+      direction: ASC
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: "Typografie"
+    filters:
+      and:
+        - 'typ == "schriftgroesse" || typ == "ueberschrift"'
+    order:
+      - file.name
+      - wert
+      - css
+      - verwendung
+    groupBy:
+      property: note.typ
+      direction: ASC
+  - type: table
+    name: "Abstand Radius Schatten"
+    filters:
+      and:
+        - 'typ == "abstand" || typ == "radius" || typ == "schatten" || typ == "breakpoint"'
+    order:
+      - file.name
+      - wert
+      - css
+      - verwendung
+    groupBy:
+      property: note.typ
+      direction: ASC
+  - type: table
+    name: "Offene Punkte"
+    filters:
+      and:
+        - 'typ == "befund"'
+    order:
+      - file.name
+      - prioritaet
+      - status
+    sort:
+      - property: note.rang
+        direction: ASC
+  - type: table
+    name: "Themes"
+    filters:
+      and:
+        - 'typ == "theme"'
+    order:
+      - file.name
+      - gruppe
+      - build
+  - type: table
+    name: "Alle"
+    filters:
+      and:
+        - 'typ != "start"'
+    order:
+      - file.name
+      - typ
+      - gruppe
+      - wert
+    sort:
+      - property: file.name
+        direction: ASC

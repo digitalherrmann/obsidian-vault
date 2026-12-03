@@ -1,0 +1,35 @@
+filters:
+  and:
+    - 'typ == "projekt"'
+properties:
+  file.name:
+    displayName: Projekt
+  kategorie:
+    displayName: Kategorie
+  framework:
+    displayName: Framework/CMS
+  hosting:
+    displayName: Hosting
+  datenbank:
+    displayName: Datenbank
+  domain:
+    displayName: Domain
+  status:
+    displayName: Status
+views:
+  - type: table
+    name: Alle Projekte
+    groupBy:
+      property: kategorie
+      direction: ASC
+    order:
+      - file.name
+      - kategorie
+      - framework
+      - hosting
+      - datenbank
+      - domain
+      - status
+    sort:
+      - property: file.name
+        direction: ASC

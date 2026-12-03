@@ -1,0 +1,15 @@
+filters:
+  and:
+    - 'typ == "software"'
+views:
+  - type: table
+    name: Software
+    order:
+      - file.name
+      - software
+      - host
+      - url
+      - status
+    sort:
+      - property: file.name
+        direction: ASC

@@ -1,0 +1,88 @@
+{
+ "nodes": [
+  {
+   "id": "a",
+   "type": "text",
+   "x": -600,
+   "y": 0,
+   "width": 300,
+   "height": 200,
+   "text": "## 1. claude.ai\nProjekte: Konzept, Inhalte, Design-Artefakte",
+   "color": "5"
+  },
+  {
+   "id": "b",
+   "type": "text",
+   "x": -200,
+   "y": 0,
+   "width": 300,
+   "height": 200,
+   "text": "## 2. docs/ im Repo\n`CLAUDE.md`, `docs/status.md`, Spezifikations-MD",
+   "color": "3"
+  },
+  {
+   "id": "c",
+   "type": "text",
+   "x": 200,
+   "y": 0,
+   "width": 300,
+   "height": 200,
+   "text": "## 3. Claude Code\nRemote SSH (`*-vscode`), Umsetzung, Builds",
+   "color": "4"
+  },
+  {
+   "id": "d",
+   "type": "text",
+   "x": 600,
+   "y": 0,
+   "width": 300,
+   "height": 200,
+   "text": "## 4. Deployment\nPM2 restart, nginx, Tunnel-Check",
+   "color": "1"
+  },
+  {
+   "id": "e",
+   "type": "text",
+   "x": 0,
+   "y": 300,
+   "width": 400,
+   "height": 200,
+   "text": "## 5. Vault\nStatus/Entscheidungen in Obsidian pflegen: [[Pflege dieses Vaults]]",
+   "color": "6"
+  }
+ ],
+ "edges": [
+  {
+   "id": "w1",
+   "fromNode": "a",
+   "toNode": "b",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "Handoff"
+  },
+  {
+   "id": "w2",
+   "fromNode": "b",
+   "toNode": "c",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "liest"
+  },
+  {
+   "id": "w3",
+   "fromNode": "c",
+   "toNode": "d",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "live"
+  },
+  {
+   "id": "w4",
+   "fromNode": "d",
+   "toNode": "e",
+   "fromSide": "bottom",
+   "toSide": "top",
+   "label": "dokumentieren"
+  }
+ ]
+}

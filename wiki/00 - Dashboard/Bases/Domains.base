@@ -1,0 +1,16 @@
+filters:
+  and:
+    - 'typ == "domain"'
+views:
+  - type: table
+    name: Domains
+    order:
+      - file.name
+      - domain
+      - verwendung
+      - server
+      - projekt
+      - status
+    sort:
+      - property: file.name
+        direction: ASC

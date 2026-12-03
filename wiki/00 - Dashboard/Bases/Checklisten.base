@@ -1,0 +1,12 @@
+filters:
+  and:
+    - 'typ == "checkliste"'
+views:
+  - type: table
+    name: Checklisten
+    order:
+      - file.name
+      - bereich
+    sort:
+      - property: file.name
+        direction: ASC

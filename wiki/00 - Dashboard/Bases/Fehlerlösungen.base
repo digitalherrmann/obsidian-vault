@@ -1,0 +1,17 @@
+filters:
+  and:
+    - 'typ == "fehlerloesung"'
+views:
+  - type: table
+    name: Fehlerlösungen
+    groupBy:
+      property: bereich
+      direction: ASC
+    order:
+      - file.name
+      - bereich
+      - symptom
+      - status
+    sort:
+      - property: file.name
+        direction: ASC

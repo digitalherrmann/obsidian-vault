@@ -1,0 +1,178 @@
+filters:
+  and:
+  - note.system == "papier"
+properties:
+  file.name:
+    displayName: Name
+  note.typ:
+    displayName: Typ
+  note.gruppe:
+    displayName: Gruppe
+  note.kategorie:
+    displayName: Kategorie
+  note.token:
+    displayName: Token
+  note.hell:
+    displayName: Papier (hell)
+  note.nacht:
+    displayName: Nacht (dunkel)
+  note.hex:
+    displayName: Hex
+  note.hex_nacht:
+    displayName: Hex Nacht
+  note.kontrast_weiss:
+    displayName: Kontrast zu Weiß
+  note.kontrast_navy:
+    displayName: Kontrast zu Navy
+  note.verwendung:
+    displayName: Verwendung
+  note.datei:
+    displayName: Datei
+  note.kapitel:
+    displayName: Kapitel
+  note.schluessel:
+    displayName: Registry-Schlüssel
+  note.label:
+    displayName: Bezeichnung
+  note.frontend:
+    displayName: Astro-Komponente
+  note.backend:
+    displayName: Backend-Modul
+  note.client_js:
+    displayName: Client-JS
+  note.felder:
+    displayName: Felder
+  note.wurzelklasse:
+    displayName: Wurzelklasse
+  note.stil_reiter:
+    displayName: Stil-Reiter
+  note.art:
+    displayName: Art
+  note.modul:
+    displayName: Modul
+  note.template:
+    displayName: Template
+  note.areas:
+    displayName: Areas
+  note.abschnitt:
+    displayName: Abschnitt
+  note.klasse:
+    displayName: CSS-Klasse
+  note.wert:
+    displayName: Feldwert
+  note.im_schema:
+    displayName: Im Schema
+  note.nummer:
+    displayName: Nr.
+  note.status:
+    displayName: Status
+  note.thema:
+    displayName: Thema
+views:
+- type: table
+  name: Kapitel
+  filters:
+    and:
+    - note.typ == "kapitel"
+  order:
+  - file.name
+  - note.thema
+  sort:
+  - property: note.nummer
+    direction: ASC
+- type: table
+  name: Farben
+  filters:
+    and:
+    - note.typ == "token"
+    - note.gruppe == "Farbe"
+  order:
+  - file.name
+  - note.hex
+  - note.hex_nacht
+  - note.hell
+  - note.kontrast_weiss
+  - note.kontrast_navy
+  - note.verwendung
+  groupBy:
+    property: note.kategorie
+    direction: ASC
+- type: table
+  name: Alle Tokens
+  filters:
+    and:
+    - note.typ == "token"
+  order:
+  - file.name
+  - note.kategorie
+  - note.hell
+  - note.nacht
+  - note.verwendung
+  - note.datei
+  groupBy:
+    property: note.gruppe
+    direction: ASC
+- type: table
+  name: Widgets
+  filters:
+    and:
+    - note.typ == "widget"
+  order:
+  - file.name
+  - note.schluessel
+  - note.felder
+  - note.client_js
+  - note.wurzelklasse
+  - note.frontend
+  - note.backend
+  groupBy:
+    property: note.gruppe
+    direction: ASC
+- type: table
+  name: Seitentypen
+  filters:
+    and:
+    - note.typ == "seitentyp"
+  order:
+  - file.name
+  - note.art
+  - note.schluessel
+  - note.template
+  - note.areas
+  - note.felder
+- type: table
+  name: Komponenten
+  filters:
+    and:
+    - note.typ == "komponente"
+  order:
+  - file.name
+  - note.klasse
+  - note.abschnitt
+  sort:
+  - property: note.abschnitt
+    direction: ASC
+- type: table
+  name: Hintergründe
+  filters:
+    and:
+    - note.typ == "hintergrund"
+  order:
+  - file.name
+  - note.wert
+  - note.art
+  - note.im_schema
+  groupBy:
+    property: note.art
+    direction: ASC
+- type: table
+  name: Offene Punkte
+  filters:
+    and:
+    - note.typ == "offener-punkt"
+  order:
+  - file.name
+  - note.status
+  sort:
+  - property: note.nummer
+    direction: ASC

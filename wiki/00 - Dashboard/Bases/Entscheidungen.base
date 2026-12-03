@@ -1,0 +1,13 @@
+filters:
+  and:
+    - 'typ == "entscheidung"'
+views:
+  - type: table
+    name: Entscheidungen
+    order:
+      - file.name
+      - datum
+      - status
+    sort:
+      - property: file.name
+        direction: ASC

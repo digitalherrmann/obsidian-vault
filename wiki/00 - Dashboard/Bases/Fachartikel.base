@@ -1,0 +1,15 @@
+filters:
+  and:
+    - 'typ == "fachartikel"'
+views:
+  - type: table
+    name: Fachartikel
+    order:
+      - file.name
+      - thema
+      - pillar
+      - status
+      - url
+    sort:
+      - property: file.name
+        direction: ASC

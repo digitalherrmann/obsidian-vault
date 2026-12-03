@@ -1,0 +1,15 @@
+filters:
+  and:
+    - 'typ == "hardware"'
+views:
+  - type: table
+    name: Hardware
+    order:
+      - file.name
+      - geraet
+      - ram
+      - verwendung
+      - status
+    sort:
+      - property: file.name
+        direction: ASC

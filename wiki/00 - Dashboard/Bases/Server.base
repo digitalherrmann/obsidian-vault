@@ -1,0 +1,17 @@
+filters:
+  and:
+    - 'typ == "server"'
+views:
+  - type: table
+    name: Server
+    order:
+      - file.name
+      - hostname
+      - os
+      - rolle
+      - panel
+      - ip
+      - status
+    sort:
+      - property: file.name
+        direction: ASC

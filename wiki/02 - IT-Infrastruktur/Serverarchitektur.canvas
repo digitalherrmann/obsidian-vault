@@ -1,0 +1,114 @@
+{
+ "nodes": [
+  {
+   "id": "mac",
+   "type": "text",
+   "x": -700,
+   "y": -60,
+   "width": 360,
+   "height": 300,
+   "text": "## MacBook Pro M4\n(Intel-Mac: gleiche Tunnel)\n\n- VS Code Remote SSH\n- Claude Code\n- LaunchAgents: Tunnel 3002, 3004, 4322, 4341, 4342\n- SSHFS-Mounts `~/mounts` (fuse-t)\n\n[[MacBook Pro M4]] · [[SSH-Tunnel und Mounts]]",
+   "color": "5"
+  },
+  {
+   "id": "ionos",
+   "type": "text",
+   "x": 0,
+   "y": -380,
+   "width": 420,
+   "height": 380,
+   "text": "## IONOS VPS (Produktion)\nUbuntu 24.04, Plesk, nginx/Apache\n\n- PM2: ah2026, dh2026, net2026, al-de, ha2026\n- Docker: MongoDB (ha2026)\n- Odoo, Kimai, BookStack, KaraKeep\n- User `webmaster-*`, `liveuser`\n\n[[IONOS VPS]] · [[Ports-Übersicht]]",
+   "color": "1"
+  },
+  {
+   "id": "code",
+   "type": "text",
+   "x": 0,
+   "y": 80,
+   "width": 420,
+   "height": 300,
+   "text": "## Coding-VPS (Sandbox)\nOhne Plesk, code-server\n\n- `/var/www/<projekt>` (ah-de, dh-de, ha-de, lm-de, al-de, dh-net, ls-we)\n- User `dominus`, `devuser`\n- Basic Auth auf Dev-Subdomains\n\n[[Coding-VPS]]",
+   "color": "4"
+  },
+  {
+   "id": "srv",
+   "type": "text",
+   "x": 0,
+   "y": 440,
+   "width": 420,
+   "height": 300,
+   "text": "## herrmannsrv (lokal)\n192.168.178.100\n\n- Samba `[share]` → Obsidian-Vault\n- Docker: PostgreSQL, fin-db\n- Ollama, Cockpit, File Browser\n- DMS, fin-platform\n\n[[herrmannsrv]]",
+   "color": "6"
+  },
+  {
+   "id": "gh",
+   "type": "text",
+   "x": 560,
+   "y": 80,
+   "width": 300,
+   "height": 160,
+   "text": "## GitHub\ndh2026, DH-de, ha-de\nDeploy-Key je Repo",
+   "color": "3"
+  },
+  {
+   "id": "kunde",
+   "type": "text",
+   "x": -700,
+   "y": 360,
+   "width": 360,
+   "height": 200,
+   "text": "## LIGASANO-Server (Kunde)\nnur FTP, kein SSH\n\n[[LIGASANO Website]]",
+   "color": "2"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "fromNode": "mac",
+   "toNode": "ionos",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "SSH-Tunnel, SSHFS (liveuser)"
+  },
+  {
+   "id": "e2",
+   "fromNode": "mac",
+   "toNode": "code",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "SSH (dominus/devuser)"
+  },
+  {
+   "id": "e3",
+   "fromNode": "mac",
+   "toNode": "srv",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "SSH fin-loc, SMB-Share"
+  },
+  {
+   "id": "e4",
+   "fromNode": "code",
+   "toNode": "gh",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "Git (SSH-Deploy-Key)"
+  },
+  {
+   "id": "e5",
+   "fromNode": "code",
+   "toNode": "ionos",
+   "fromSide": "top",
+   "toSide": "bottom",
+   "label": "Deployment (rsync/Git)"
+  },
+  {
+   "id": "e6",
+   "fromNode": "mac",
+   "toNode": "kunde",
+   "fromSide": "bottom",
+   "toSide": "top",
+   "label": "FTP/SFTP"
+  }
+ ]
+}
